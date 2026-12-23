@@ -143,18 +143,3 @@ Then:
 3. Run all cells from top to bottom. The order matters: each cell uses the frame the previous one left behind, and the models need the arrays built in cell 4.
 
 The run writes seven files into the working folder: `ordinal_encoder.joblib`, `label_encoder.joblib`, `minmax_scaler.joblib`, `X_train_smote.csv`, `y_train_smote.csv`, `X_val.csv` and `y_val.csv`.
-
-## Known limitations
-
-- `train_data.csv` is not in the repository, so the notebook does not run as published until the data file is supplied.
-- The data is not split three ways. There is a training half and a validation half, and the validation half is used both to compare models and to report the final numbers. A separate test set, or cross-validation, would give a fairer estimate.
-- `OrdinalEncoder` is applied to every categorical column, including the ones that have no natural order, such as `workclass`, `occupation`, `native-country`, `race` and `relationship`. That gives the model a false sense of order, where `occupation` 7 looks "between" 6 and 8. One-hot encoding, or `OneHotEncoder`, would avoid it.
-- SMOTE runs after the categorical columns are encoded, so the synthetic rows it generates have fractional, averaged values in columns that are really categories. The models accept them, but they do not correspond to any real person.
-- Outliers are clipped only in `fnlwgt` and `age`. `capital-gain` and `capital-loss` keep their extreme values.
-- The correlation heatmap is computed on the frame that still contains the encoded label, so the target's correlation with each feature is included among the feature-to-feature correlations.
-- There is no hyperparameter search and no cross-validation. Every setting is fixed by hand, and the numbers above come from one split with one seed.
-- The trained models are not saved. Only the encoders and the scaler are written with `joblib`, so nothing in the folder can be used to predict on new data without rerunning the notebook.
-- The notebook writes seven files into the working folder on every run, and none of them are cleaned up.
-- Accuracy is reported next to precision, recall and F1, but on an uneven class split the F1 and the recall of the minority class are the numbers that say whether the model is useful. The table is sorted by F1 for that reason.
-- There is no feature importance or coefficient analysis, so the notebook does not say which columns the models actually rely on.
-- The class names are hard-coded as `<=50K` and `>50K` in the confusion matrix labels, so a different label column would be mislabelled in the plots.
