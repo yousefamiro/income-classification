@@ -28,7 +28,24 @@ The data file is not included in this repository. Put it next to the notebook be
 | SVM (poly) | 0.6999 | 0.4337 | 0.8036 | 0.5634 |
 | SVM (rbf) | 0.6543 | 0.3951 | 0.8195 | 0.5332 |
 
+
+![Model comparison](charts/model_comparison.png)
+
 Random Forest gives the best accuracy and F1. The SVM kernels trade precision for recall: they catch more of the high earners but raise more false alarms.
+
+### Confusion matrices
+
+Random Forest:
+
+![Random Forest confusion matrix](charts/rf_confusion.png)
+
+Logistic Regression:
+
+![Logistic Regression confusion matrix](charts/logreg_confusion.png)
+
+### Decision tree
+
+![Decision tree](charts/decision_tree.png)
 
 ## How to run
 
